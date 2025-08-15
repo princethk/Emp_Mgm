@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Status</title>
+    <style>
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 1000px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 24px;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .no-loans {
+            text-align: center;
+            color: #e74c3c;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Loan Status</h2>
+        <table id="loanTable">
+            <thead>
+                <tr>
+                    <th>Customer SSN</th>
+                    <th>Customer Name</th>
+                    <th>Loan Amount</th>
+                    <th>Loan Duration (Months)</th>
+                    <th>Loan Type</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+            </tbody>
+        </table>
+        <p id="noLoansMessage" class="no-loans" style="display: none;">No loan requests found for this customer.</p>
+        <a href="cutdash.html" class="back-button">Back to Dashboard</a>
+    </div>
+
+    <script>
+       
+        function displayLoanStatus() {
+            const loggedInCustomerId = localStorage.getItem("loggedInCustomerId");
+
+            if (!loggedInCustomerId) {
+                alert("No customer logged in. Please log in.");
+                window.location.href = "login.html";
+                return;
+            }
+
+           
+            const loanRequests = JSON.parse(localStorage.getItem("loanRequests")) || [];
+
+           
+            const customerLoans = loanRequests.filter(loan => loan.ssn === loggedInCustomerId);
+
+            const tableBody = document.querySelector("#loanTable tbody");
+            const noLoansMessage = document.getElementById("noLoansMessage");
+
+            if (customerLoans.length > 0) {
+                
+                customerLoans.forEach(loan => {
+                    const row = document.createElement("tr");
+
+                    row.innerHTML = `
+                        <td>${loan.ssn}</td>
+                        <td>${loan.name}</td>
+                        <td>${loan.amount}</td>
+                        <td>${loan.duration}</td>
+                        <td>${loan.loanType}</td>
+                        <td>${loan.status || "Pending"}</td> <!-- Display status or default to "Pending" -->
+                    `;
+
+                    tableBody.appendChild(row);
+                });
+            } else {
+                
+                noLoansMessage.style.display = "block";
+            }
+        }
+
+        
+        window.onload = displayLoanStatus;
+    </script>
+</body>
+</html>

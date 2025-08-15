@@ -1,0 +1,86 @@
+<!-- 
+
+cutdash.html
+
+-->
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Customer Home Page</title>
+        <style>
+            h2 {
+                text-align: center;
+                color: rgba(89, 0, 255, 0.411);
+            }
+
+            body {
+                text-align: center;
+                margin: 10%;
+                background-color: white;
+            }
+
+            .HButton {
+                padding: 15px;
+                margin: 5px;
+                color: white;
+                background-color: blue;
+                text-decoration: none;
+                border: none;
+                cursor: pointer;
+                font-size: 16px;
+                border-radius: 8px;
+                transition: background 0.3s ease;
+            }
+
+            .HButton:hover {
+                background-color: #2980b9;
+            }
+
+            #HomeBlock {
+                display: inline-block;
+                border: solid;
+                padding: 20px;
+                padding-bottom: 60px;
+                border-color: blue;
+            }
+
+            .logout-button {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                padding: 10px 20px;
+                background-color: #dc3545;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                font-size: 14px;
+                transition: background 0.3s ease;
+            }
+
+            .logout-button:hover {
+                background-color: #c82333;
+            }
+        </style>
+    </head>
+    <body>
+       
+        <button class="logout-button" onclick="logout()">Logout</button>
+
+        <div id="HomeBlock">
+            <h2>Welcome to the Home Page!</h2>
+            <button class="HButton"><a href="customertransactions.html" style="color: white; text-decoration: none;">Transaction Management</a></button>
+            <button class="HButton"><a href="loan.html" style="color: white; text-decoration: none;">Request Loan</a></button>
+            <button class="HButton"><a href="loanstatus.html" style="color: white; text-decoration: none;">Loan Status</a></button>
+        </div>
+
+        <script>
+            
+            function logout() {
+                
+                window.location.href = "login.html";
+            }
+        </script>
+    </body>
+</html>
